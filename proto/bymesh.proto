@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package bymesh;
+
+service ByMeshWorker {
+  rpc Health(HealthRequest) returns (HealthResponse);
+  rpc OpenSession(OpenSessionRequest) returns (SessionResponse);
+  rpc CloseSession(CloseSessionRequest) returns (CloseSessionResponse);
+  rpc RollbackSession(RollbackSessionRequest) returns (RollbackSessionResponse);
+  rpc Execute(stream FramePacket) returns (stream FramePacket);
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  uint32 protocol_version = 1;
+  string worker_id = 2;
+  string status = 3;
+  string model_id = 4;
+  uint64 uptime_seconds = 5;
+}
+
+message OpenSessionRequest {
+  string model_id = 1;
+}
+
+message SessionResponse {
+  string session_id = 1;
+  string model_id = 2;
+  string status = 3;
+}
+
+message CloseSessionRequest {
+  string session_id = 1;
+}
+
+message CloseSessionResponse {
+  bool closed = 1;
+}
+
+message RollbackSessionRequest {
+  string session_id = 1;
+  uint64 last_sequence = 2;
+  uint64 kv_length = 3;
+}
+
+message RollbackSessionResponse {
+  bool rolled_back = 1;
+}
+
+message FramePacket {
+  bytes data = 1;
+}

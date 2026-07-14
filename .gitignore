@@ -1,0 +1,14 @@
+.firecrawl/
+.bymesh-hostinger-test/
+dist/
+.bymesh/
+.bymesh-*/
+target/
+target-linux/
+models/
+downloads/
+*.gguf
+*.bysh
+*.log
+.DS_Store
+.env
